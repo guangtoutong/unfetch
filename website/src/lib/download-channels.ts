@@ -1,10 +1,11 @@
-export type Platform = 'windows' | 'macos' | 'linux'
+export type Platform = 'windows' | 'macos' | 'linux' | 'android'
 export type AssetKind = Platform | 'tools' | null
 
 export function classifyAsset(name: string): AssetKind {
   const n = name.toLowerCase()
   if (n.includes('sha256sums') || n.endsWith('.sig') || n.endsWith('.json') || n.endsWith('.txt')) return null
   if (n.includes('-test.')) return null
+  if (n.endsWith('.apk')) return 'android'
   if (n.endsWith('.dmg') || n.endsWith('.app.tar.gz') || n.endsWith('.pkg')) return 'macos'
   if (n.endsWith('.msi') || n.endsWith('.exe') || n.endsWith('-portable.zip')) return 'windows'
   if (n.endsWith('.appimage') || n.endsWith('.deb') || n.endsWith('.rpm')) return 'linux'
@@ -57,7 +58,7 @@ export async function fetchGithubDownloads(
 
   if (stars === null && all.length === 0) return null
 
-  const byPlatform: Record<Platform, number> = { windows: 0, macos: 0, linux: 0 }
+  const byPlatform: Record<Platform, number> = { windows: 0, macos: 0, linux: 0, android: 0 }
   let tools = 0
   for (const rel of all) {
     if (rel.draft) continue
@@ -68,7 +69,7 @@ export async function fetchGithubDownloads(
       else if (kind) byPlatform[kind] += c
     }
   }
-  const installers = byPlatform.windows + byPlatform.macos + byPlatform.linux
+  const installers = byPlatform.windows + byPlatform.macos + byPlatform.linux + byPlatform.android
   const stable = all.find((r) => !r.draft && !r.prerelease)
 
   const result: GithubDownloads = {

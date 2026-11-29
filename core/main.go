@@ -105,7 +105,9 @@ func loadConfig() (*types.Config, error) {
 		// 创建默认配置（优先继承 ~/.config/un-suite/config.json 的共享配置）
 		home, _ := os.UserHomeDir()
 		sharedDir, sharedProxy := loadSuiteDefaults()
-		if sharedDir == "" {
+		if envDir := os.Getenv("UNFETCH_DOWNLOAD_DIR"); envDir != "" {
+			sharedDir = envDir
+		} else if sharedDir == "" {
 			sharedDir = filepath.Join(home, "Downloads")
 		}
 		cfg := &types.Config{

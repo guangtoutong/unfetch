@@ -16,6 +16,8 @@ const baseUrl = `https://github.com/${REPO}/releases/download/v${VERSION}`
 const dlMac = `${baseUrl}/unfetch_${VERSION}_universal.dmg`
 const dlWin = `${baseUrl}/unfetch_${VERSION}_x64-setup.exe`
 const dlLinux = `${baseUrl}/unfetch_${VERSION}_amd64.AppImage`
+const dlAndroid = `${baseUrl}/unfetch-${VERSION}-android-arm64-v8a.apk`
+const dlAndroidLabel = isZh ? '下载 Android 版本 (.apk)' : 'Download for Android (.apk)'
 
 // Build-time SSR fetch of GitHub stars + total downloads (like SoloMD),
 // hydrated live every 5 min via Cloudflare Pages Function /api/stats.
@@ -112,9 +114,11 @@ const featureBadges = [
          data-mac-text={s.hero.downloadForMac}
          data-win-text={s.hero.downloadForWindows}
          data-linux-text={s.hero.downloadForLinux}
+         data-android-text={dlAndroidLabel}
          data-mac-href={dlMac}
          data-win-href={dlWin}
          data-linux-href={dlLinux}
+         data-android-href={dlAndroid}
          class="btn-hero-primary">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
           <polyline points="8 17 12 21 16 17" />
@@ -422,6 +426,40 @@ const featureBadges = [
           <p class="bento-card__desc">{f.desc}</p>
         </article>
       ))}
+    </div>
+  </div>
+</section>
+
+<!-- Android Mobile Edition Spotlight -->
+<section class="android-spotlight">
+  <div class="container">
+    <div class="android-box">
+      <div class="android-box__content">
+        <span class="android-badge">NEW · ANDROID v{VERSION}</span>
+        <h2 class="android-box__title">
+          {isZh ? 'unfetch Android 全功能版现已发布' : 'unfetch for Android is here'}
+        </h2>
+        <p class="android-box__desc">
+          {isZh
+            ? '无需连电脑，手机本地独立运行 Go Core + yt-dlp + FFmpeg 双引擎。在 X / YouTube / B站 点「分享 → unfetch」即可后台秒下，自动写入系统相册。'
+            : '100% standalone on your phone with embedded Go Core + yt-dlp + FFmpeg. Tap Share → unfetch in X, YouTube, or Bilibili for instant background downloads straight to your Gallery.'}
+        </p>
+        <div class="android-pills">
+          <span>{isZh ? '⚡ X 免登录直链 MP4 高速下载' : '⚡ Login-free X Direct MP4'}</span>
+          <span>{isZh ? '📤 系统分享底部弹窗一键后台下' : '📤 Share Sheet Background Download'}</span>
+          <span>{isZh ? '🧲 本地 BT / 磁力 + 边下边播' : '🧲 Local BT / Magnet + Streaming'}</span>
+          <span>{isZh ? '🖥️ 远程控制桌面端 unfetch' : '🖥️ Remote Desktop Control'}</span>
+        </div>
+      </div>
+      <div class="android-box__cta">
+        <a href={dlAndroid} class="android-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.463 11.463 0 00-8.94 0L5.65 5.67c-.19-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85l1.84 3.18C4.8 10.85 3.5 12.62 3.5 14.66v.84h17v-.84c0-2.04-1.3-3.81-2.9-5.18zM9 13.5a1 1 0 110-2 1 1 0 010 2zm6 0a1 1 0 110-2 1 1 0 010 2z"/>
+          </svg>
+          <span>{isZh ? `下载 Android APK (v${VERSION})` : `Download Android APK (v${VERSION})`}</span>
+        </a>
+        <div class="android-meta">arm64-v8a · Android 8+ · {isZh ? '无广告 · 无需登录' : 'No ads · No login'}</div>
+      </div>
     </div>
   </div>
 </section>
@@ -1282,6 +1320,95 @@ const featureBadges = [
     color: var(--muted);
     line-height: 1.65;
     margin: 0;
+  }
+
+  /* Android Spotlight */
+  .android-spotlight {
+    padding: 20px 0 16px;
+  }
+  .android-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    padding: 34px 36px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #0e2a2f 100%);
+    border: 1px solid rgba(99, 102, 241, 0.35);
+    box-shadow: 0 20px 44px -16px rgba(15, 23, 42, 0.35);
+    flex-wrap: wrap;
+  }
+  .android-box__content {
+    flex: 1;
+    min-width: 280px;
+  }
+  .android-badge {
+    display: inline-block;
+    font-family: ui-monospace, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(34, 211, 238, 0.16);
+    color: #67e8f9;
+    border: 1px solid rgba(34, 211, 238, 0.35);
+    margin-bottom: 12px;
+  }
+  .android-box__title {
+    font-size: clamp(22px, 3vw, 28px);
+    font-weight: 800;
+    color: #ffffff;
+    margin: 0 0 10px;
+  }
+  .android-box__desc {
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: #cbd5e1;
+    margin: 0 0 16px;
+    max-width: 640px;
+  }
+  .android-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .android-pills span {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #e2e8f0;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 5px 11px;
+    border-radius: 999px;
+  }
+  .android-box__cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .android-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 14px 24px;
+    border-radius: 12px;
+    background: #22c55e;
+    color: #052e16 !important;
+    font-weight: 800;
+    font-size: 14.5px;
+    box-shadow: 0 10px 24px -6px rgba(34, 197, 94, 0.45);
+    transition: transform 0.18s ease, background 0.18s ease;
+  }
+  .android-btn:hover {
+    background: #4ade80;
+    transform: translateY(-2px);
+  }
+  .android-meta {
+    font-size: 12px;
+    color: #94a3b8;
   }
 
   /* Bottom CTA */

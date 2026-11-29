@@ -1,0 +1,3 @@
+-keep class com.yausername.youtubedl_android.** { *; }
+-keep class com.yausername.ffmpeg.** { *; }
+-keep class app.unfetch.android.model.** { *; }

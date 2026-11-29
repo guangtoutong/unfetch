@@ -400,10 +400,13 @@ const VERSION = '0.4.0'
       const platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || ''
       let os = 'mac'
       let cardKey = 'macos'
-      if (/Win/i.test(ua) || /Windows/i.test(platform)) {
+      if (/Android/i.test(ua)) {
+        os = 'android'
+        cardKey = 'android'
+      } else if (/Win/i.test(ua) || /Windows/i.test(platform)) {
         os = 'win'
         cardKey = 'windows'
-      } else if (/Linux/i.test(ua) && !/Android/i.test(ua)) {
+      } else if (/Linux/i.test(ua)) {
         os = 'linux'
         cardKey = 'linux'
       } else if (/Mac|iPhone|iPad/i.test(ua) || /Mac/i.test(platform)) {

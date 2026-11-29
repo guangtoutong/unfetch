@@ -47,3 +47,13 @@ unfetch.log
 # MAS provisioning profile & build artifacts (keep out of git)
 src-tauri/*.provisionprofile
 dist-mas/
+
+# Android build artifacts
+android/.gradle/
+android/local.properties
+android/app/build/
+android/app/src/main/jniLibs/
+android/build/
+android/keystore/
+android/keystore.properties
+dist-android/

@@ -90,8 +90,8 @@ const en: Strings = {
     downloadForLinux: 'Download for Linux',
     allPlatforms: 'See all platforms ↓',
     mcp: 'Use with AI (MCP)',
-    requirements: 'Windows 10+ · macOS 11+ · Linux x64 · ~8 MB',
-    chips: ['⚡ Multi-mirror HTTP', '🧲 BT / Magnet', '📂 FTP / SFTP / ed2k', '🎬 1000+ sites', '🤖 17 MCP Tools', '🌐 Remote Web UI', '🎨 6 themes'],
+    requirements: 'Windows 10+ · macOS 11+ · Linux x64 · Android 8+',
+    chips: ['⚡ Multi-mirror HTTP', '📱 Android Full App', '🧲 BT / Magnet', '📂 FTP / SFTP / ed2k', '🎬 1000+ sites', '🤖 17 MCP Tools', '🌐 Remote Web UI'],
   },
   features: {
     title: 'Everything a download manager should be',
@@ -160,8 +160,8 @@ const zh: Strings = {
     downloadForLinux: '下载 Linux 版本',
     allPlatforms: '查看所有平台 ↓',
     mcp: '在 AI 里使用 (MCP)',
-    requirements: 'Windows 10+ · macOS 11+ · Linux x64 · 约 8 MB',
-    chips: ['⚡ 多镜像 HTTP', '🧲 BT / 磁力', '📂 FTP / SFTP / ed2k', '🎬 1000+ 视频网站', '🤖 17 个 MCP 工具', '🌐 远程 Web UI', '🎨 6 套主题'],
+    requirements: 'Windows 10+ · macOS 11+ · Linux x64 · Android 8+',
+    chips: ['⚡ 多镜像 HTTP', '📱 Android 全功能版', '🧲 BT / 磁力', '📂 FTP / SFTP / ed2k', '🎬 1000+ 视频网站', '🤖 17 个 MCP 工具', '🌐 远程 Web UI'],
   },
   features: {
     title: '下载管理器该有的样子',
