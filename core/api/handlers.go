@@ -187,7 +187,7 @@ func (h *Handlers) AddTask(w http.ResponseWriter, r *http.Request) {
 
 	// App Store 版（masbuild）只允许 HTTP/HTTPS 与 FTP/SFTP 直链下载。
 	if types.AppStoreEdition && taskType != types.TaskTypeHTTP && taskType != types.TaskTypeFTP {
-		writeError(w, http.StatusForbidden, "当前版本仅支持 HTTP/HTTPS 与 FTP/SFTP 直链下载")
+		writeError(w, http.StatusForbidden, "This edition only supports direct HTTP/HTTPS and FTP/SFTP downloads")
 		return
 	}
 

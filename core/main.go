@@ -9,6 +9,8 @@ import (
 	"os"
 	"os/signal"
 	"path/filepath"
+	"runtime"
+	"strings"
 	"syscall"
 	"time"
 
@@ -28,6 +30,40 @@ func listenAddr(cfg *types.Config) string {
 		return fmt.Sprintf("0.0.0.0:%d", defaultPort)
 	}
 	return fmt.Sprintf("127.0.0.1:%d", defaultPort)
+}
+
+// realUserHomeDir 返回用户的真实主目录。
+// 在 macOS App Sandbox 下，$HOME 指向 ~/Library/Containers/<bundle-id>/Data，
+// 必须剥离容器路径前缀，避免将用户下载文件保存到不可见的沙盒容器目录（MAS Guideline 2.4.5(i)）。
+func realUserHomeDir() string {
+	home, err := os.UserHomeDir()
+	if err != nil {
+		return ""
+	}
+	return stripSandboxContainer(home)
+}
+
+func stripSandboxContainer(p string) string {
+	if runtime.GOOS == "darwin" {
+		if idx := strings.Index(p, "/Library/Containers/"); idx > 0 {
+			return p[:idx]
+		}
+	}
+	return p
+}
+
+func isSandboxContainerPath(p string) bool {
+	return runtime.GOOS == "darwin" && strings.Contains(p, "/Library/Containers/")
+}
+
+func defaultDownloadDir() string {
+	if envDir := os.Getenv("UNFETCH_DOWNLOAD_DIR"); envDir != "" && !isSandboxContainerPath(envDir) {
+		return envDir
+	}
+	if home := realUserHomeDir(); home != "" {
+		return filepath.Join(home, "Downloads")
+	}
+	return "Downloads"
 }
 
 func configDir() string {
@@ -102,13 +138,15 @@ func loadConfig() (*types.Config, error) {
 	path := filepath.Join(dir, configFile)
 	data, err := os.ReadFile(path)
 	if os.IsNotExist(err) {
-		// 创建默认配置（优先继承 ~/.config/un-suite/config.json 的共享配置）
-		home, _ := os.UserHomeDir()
-		sharedDir, sharedProxy := loadSuiteDefaults()
-		if envDir := os.Getenv("UNFETCH_DOWNLOAD_DIR"); envDir != "" {
+		// 创建默认配置（非 MAS 版优先继承 ~/.config/un-suite/config.json 的共享配置）
+		var sharedDir, sharedProxy string
+		if !types.AppStoreEdition {
+			sharedDir, sharedProxy = loadSuiteDefaults()
+		}
+		if envDir := os.Getenv("UNFETCH_DOWNLOAD_DIR"); envDir != "" && !isSandboxContainerPath(envDir) {
 			sharedDir = envDir
-		} else if sharedDir == "" {
-			sharedDir = filepath.Join(home, "Downloads")
+		} else if sharedDir == "" || isSandboxContainerPath(sharedDir) {
+			sharedDir = defaultDownloadDir()
 		}
 		cfg := &types.Config{
 			DownloadDir:            sharedDir,
@@ -133,7 +171,10 @@ func loadConfig() (*types.Config, error) {
 	if err := json.Unmarshal(data, &cfg); err != nil {
 		return nil, fmt.Errorf("parse config: %w", err)
 	}
-	sharedDir, sharedProxy := loadSuiteDefaults()
+	var sharedDir, sharedProxy string
+	if !types.AppStoreEdition {
+		sharedDir, sharedProxy = loadSuiteDefaults()
+	}
 	// 补全零值
 	if cfg.MaxConcurrent <= 0 {
 		cfg.MaxConcurrent = 5
@@ -141,13 +182,18 @@ func loadConfig() (*types.Config, error) {
 	if cfg.HTTPThreads <= 0 {
 		cfg.HTTPThreads = 16
 	}
-	if cfg.DownloadDir == "" {
-		if sharedDir != "" {
+	migratedDownloadDir := false
+	if cfg.DownloadDir == "" || isSandboxContainerPath(cfg.DownloadDir) {
+		if sharedDir != "" && !isSandboxContainerPath(sharedDir) {
 			cfg.DownloadDir = sharedDir
 		} else {
-			home, _ := os.UserHomeDir()
-			cfg.DownloadDir = filepath.Join(home, "Downloads")
+			cfg.DownloadDir = defaultDownloadDir()
 		}
+		migratedDownloadDir = true
+	}
+	if migratedDownloadDir {
+		_ = saveConfig(&cfg)
+		slog.Info("migrated download_dir out of sandbox container", "download_dir", cfg.DownloadDir)
 	}
 	if cfg.Proxy == "" && sharedProxy != "" {
 		cfg.Proxy = sharedProxy
@@ -220,14 +266,12 @@ func main() {
 		os.Exit(1)
 	}
 
-	// 确保下载目录存在（在 macOS App Sandbox 中 ~/Downloads 可能是容器软链，若用户曾选过无权限目录则回退）
+	// 确保下载目录存在（若用户曾选过无权限目录则回退到真实的 ~/Downloads）
 	if _, statErr := os.Stat(cfg.DownloadDir); statErr != nil {
 		if err := os.MkdirAll(cfg.DownloadDir, 0755); err != nil {
 			slog.Warn("failed to create download dir, falling back to ~/Downloads", "err", err, "path", cfg.DownloadDir)
-			if home, hErr := os.UserHomeDir(); hErr == nil {
-				cfg.DownloadDir = filepath.Join(home, "Downloads")
-				_ = os.MkdirAll(cfg.DownloadDir, 0755)
-			}
+			cfg.DownloadDir = defaultDownloadDir()
+			_ = os.MkdirAll(cfg.DownloadDir, 0755)
 		}
 	}
 

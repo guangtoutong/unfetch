@@ -453,7 +453,7 @@ export const TaskItem = forwardRef<HTMLDivElement, TaskItemProps>(function TaskI
         ),
         onClick: () => openInExplorer(task.save_path),
       })
-      if (filePath) {
+      if (filePath && !__APP_STORE_BUILD__) {
         items.push({
           label: t('task.playInUnflick'),
           icon: (
@@ -803,15 +803,17 @@ export const TaskItem = forwardRef<HTMLDivElement, TaskItemProps>(function TaskI
                 </svg>
                 {t('task.openFolder')}
               </ActionButton>
-              <ActionButton
-                onClick={() => playInUnflick(`${task.save_path}/${task.filename}`)}
-                title={t('task.playInUnflick')}
-              >
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <polygon points="5 3 19 12 5 21 5 3" />
-                </svg>
-                {t('task.playInUnflick')}
-              </ActionButton>
+              {!__APP_STORE_BUILD__ && (
+                <ActionButton
+                  onClick={() => playInUnflick(`${task.save_path}/${task.filename}`)}
+                  title={t('task.playInUnflick')}
+                >
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <polygon points="5 3 19 12 5 21 5 3" />
+                  </svg>
+                  {t('task.playInUnflick')}
+                </ActionButton>
+              )}
             </>
           )}
 

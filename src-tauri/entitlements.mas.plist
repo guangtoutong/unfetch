@@ -38,11 +38,8 @@
 	<key>com.apple.security.network.server</key>
 	<true/>
 
-	<!-- 用户主动选择的下载保存目录(NSOpenPanel/NSSavePanel)。
-	     bookmark 让我们记住跨重启的目录,不必每次重新询问 -->
+	<!-- 用户主动选择的下载保存目录(NSOpenPanel/NSSavePanel) -->
 	<key>com.apple.security.files.user-selected.read-write</key>
-	<true/>
-	<key>com.apple.security.files.bookmarks.app-scope</key>
 	<true/>
 
 	<!-- 通常的下载目录(~/Downloads)需要单独入口 -->

@@ -21,7 +21,7 @@ import (
 )
 
 // ErrNotInAppStoreEdition 在 MAS 版被调用受限下载器时返回。
-var ErrNotInAppStoreEdition = errors.New("当前版本仅支持 HTTP/HTTPS 与 FTP/SFTP 直链下载")
+var ErrNotInAppStoreEdition = errors.New("This edition only supports direct HTTP/HTTPS and FTP/SFTP downloads")
 
 // ---------- BT / 磁力 桩 ----------
 
