@@ -22,7 +22,7 @@
 - **官网**：https://unfetch.org
 
 ### 为什么做这个工具？
-市面上现有的下载工具大多偏科或停更：Motrix 长期未更新、IDM 仅限 Windows、Downie 只支持视频且收费、迅雷广告臃肿。因此我用 **Go（后台下载引擎 daemon）+ Rust/Tauri 2（桌面 GUI + CLI + MCP）** 写了一个只有约 8MB 的全协议现代下载器。
+市面上现有的下载工具大多偏科或停更：Motrix 长期未更新、IDM 仅限 Windows、Downie 只支持视频且收费、迅雷广告臃肿。因此我用 **Go（后台下载引擎 daemon）+ Rust/Tauri 2（桌面 GUI + CLI + MCP）** 写了一个轻量的全协议现代下载器（Windows 安装包 ~8.5 MB / Linux `.deb` ~19 MB / macOS Universal `.dmg` ~58 MB）。
 
 ### 核心亮点（v0.4.0）：
 1. **全协议覆盖**：单应用原生支持多线程/多镜像 HTTP、Metalink (`.meta4`)、BT/磁力链接、HLS (`.m3u8` AES-128 解密)、MPEG-DASH (`.mpd`)、FTP/FTPS/SFTP、ed2k，以及通过 `yt-dlp` 支持 1000+ 视频网站。
@@ -44,7 +44,7 @@
 
 **帖子标题：**
 ```text
-受够了迅雷臃肿和 Motrix 停更，我用 Go + Rust (Tauri 2) 写了个 ~8MB 的全协议下载器 unfetch：支持磁力边下边播、自动拦截种子里的 .mp4.exe 木马，还内置了 19 个 MCP 工具给 AI 调用
+受够了迅雷臃肿和 Motrix 停更，我用 Go + Rust (Tauri 2) 写了个全协议下载器 unfetch：支持磁力边下边播、自动拦截种子里的 .mp4.exe 木马，还内置了 19 个 MCP 工具给 AI 调用
 ```
 
 **帖子正文：**
@@ -61,7 +61,7 @@
 - 网页遇到 `.m3u8` / `.mpd` 流媒体或者 YouTube/B 站视频，又得切 Downie 或命令行敲 `yt-dlp`
 - 在 Claude Code / Cursor 里想让 AI 帮我拉一批大数据集并校验 SHA-256，现有的下载器都没有原生 MCP 接口
 
-所以我决定做一个**「All-in-One 但依然只有 ~8MB」**的下载器。
+所以我决定做一个**「All-in-One 且依然轻快」**的下载器（Windows 安装包 ~8.5 MB，告别臃肿的 Electron）。
 
 ### 架构：Go Daemon + Rust/Tauri 2 双进程
 - **Go 负责核心下载引擎 (`unfetch-daemon`)**：基于 `anacrolix/torrent`（我也是上游 contributor）+ 自研多线程多镜像 HTTP + 原生 HLS/DASH 分片解密器 + FTP/SFTP/ed2k + SQLite 持久化。关掉 GUI 窗口不影响后台下载。
@@ -84,7 +84,7 @@
 5. **NAS 远程 Web UI + RSS 追番**：
    支持 `unfetch daemon` 无头运行，开启远程模式后用手机扫码就能管下载；支持 RSS 订阅 + 正则过滤自动入队。
 
-项目采用 MIT 协议开源，无广告、无账号体系、零遥测。欢迎大家试用提 Issue！
+项目采用 MIT 协议开源，无第三方广告、无账号体系、零遥测。欢迎大家试用提 Issue！
 ```
 
 ---
@@ -105,7 +105,7 @@ Show HN: Unfetch – Go+Rust download engine for humans and AI (HTTP/BT/HLS/MCP)
 ```markdown
 Hi HN,
 
-I built **unfetch** (https://github.com/guangtoutong/unfetch), a lightweight (~8 MB), cross-platform download manager written in Go (daemon engine) and Rust/Tauri 2 (GUI + CLI + MCP server).
+I built **unfetch** (https://github.com/guangtoutong/unfetch), a lightweight, cross-platform download manager written in Go (daemon engine) and Rust/Tauri 2 (GUI + CLI + MCP server) — ~8.5 MB on Windows, ~19 MB `.deb` on Linux, ~58 MB Universal `.dmg` on macOS.
 
 ### Why another download manager?
 Most desktop download managers are either abandoned Electron apps (like Motrix), Windows-only proprietary tools (IDM), single-purpose tools (qBittorrent for torrents, Downie for video streams), or bloated with ads/telemetry. None of them were designed to be driven by both humans and AI agents.
@@ -135,19 +135,19 @@ MIT licensed, zero telemetry. Happy to answer any questions about the Go/Rust du
 
 **标题：**
 ```text
-[自荐] unfetch v0.4.0 —— 仅 8MB 的全协议下载器（HTTP多线程 / BT磁力边下边播 / m3u8与mpd流媒体 / 种子木马拦截 / AI MCP）
+[自荐] unfetch v0.4.0 —— 开源全协议下载器（HTTP多线程 / BT磁力边下边播 / m3u8与mpd流媒体 / 种子木马拦截 / AI MCP）
 ```
 
 **正文：**
 ```markdown
 **软件名称**：unfetch
 **支持平台**：macOS (Apple Silicon & Intel) / Windows 10, 11 / Linux
-**开源协议**：MIT（完全免费、无广告、零遥测）
+**开源协议**：MIT（完全免费、无第三方广告、零遥测）
 **项目主页**：https://unfetch.org
 **GitHub**：https://github.com/guangtoutong/unfetch
 
 ### 一句话简介
-**unfetch** 是一款用 Go + Rust (Tauri 2) 构建的现代全协议下载管理器，安装包仅 ~8MB，同时替代多线程下载器、BT 客户端和流媒体嗅探工具，并原生支持 AI (MCP) 调用。
+**unfetch** 是一款用 Go + Rust (Tauri 2) 构建的现代全协议下载管理器（Windows ~8.5 MB / Linux `.deb` ~19 MB / macOS Universal ~58 MB），同时替代多线程下载器、BT 客户端和流媒体嗅探工具，并原生支持 AI (MCP) 调用。
 
 ### 核心特色
 1. **几乎通吃所有下载协议**：32 线程多镜像 HTTP/HTTPS、Metalink (`.meta4`)、BT 种子与磁力链接、原生 `.m3u8` (HLS AES-128 解密) 与 `.mpd` (MPEG-DASH) 流媒体并发合并、FTP/SFTP、ed2k，以及通过 `yt-dlp` 下载 1000+ 视频网站。
@@ -164,7 +164,7 @@ MIT licensed, zero telemetry. Happy to answer any questions about the Go/Rust du
 短视频平台不看文字参数，只看**「前 3 秒痛点 + 15 秒丝滑演示」**。建议用 macOS 录屏（开启「赛博朋克」或「乳白」主题）录以下 2 条：
 
 ### 视频脚本 A（主打「告别迅雷 + 边下边播 + 防木马」，适合小红书/B站）
-- **0~3 秒（黄金钩子）**：「还在忍受迅雷满屏广告、Motrix 停更下不动磁力？试试这个只有 8MB 的开源全能下载器 `unfetch`！」
+- **0~3 秒（黄金钩子）**：「还在忍受迅雷满屏广告、Motrix 停更下不动磁力？试试这个用 Go + Rust 写的开源全能下载器 `unfetch`！」
 - **3~8 秒（防木马爽点）**：画面展示拖入一个种子，弹窗瞬间红字标出 `电影.mp4.exe` 可疑文件并自动取消勾选 —— 字幕：「自动识别种子里的伪装木马，安全感拉满」。
 - **8~15 秒（边下边播爽点）**：点击正在下载的磁力视频右侧「边下边播」按钮，播放器秒开画面并随意拖动进度条 —— 字幕：「内置首尾分片提权，磁力链接也能丝滑边下边播」。
 - **15~20 秒（收尾引导）**：快速切换 6 套主题皮肤 + 展示浏览器扩展一键嗅探 `.m3u8` 视频 —— 字幕：「支持 Mac/Win/Linux，GitHub 搜索 `unfetch` 免费下载」。

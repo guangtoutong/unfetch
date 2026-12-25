@@ -14,7 +14,7 @@
 
 ---
 
-unfetch is the download engine that finishes what your browser starts. Fast multi-mirror HTTP + Metalink, real BT/magnet support with **live sequential streaming** and **malware file filtering**, native HLS (`.m3u8`) & MPEG-DASH (`.mpd`), 1000+ video sites via yt-dlp, RSS subscriptions, completion hooks, and a token-secured remote Web UI — all driven by GUI, CLI, or AI through MCP. ~8 MB installer. MIT license. Zero telemetry.
+unfetch is the download engine that finishes what your browser starts. Fast multi-mirror HTTP + Metalink, real BT/magnet support with **live sequential streaming** and **malware file filtering**, native HLS (`.m3u8`) & MPEG-DASH (`.mpd`), 1000+ video sites via yt-dlp, RSS subscriptions, completion hooks, and a token-secured remote Web UI — all driven by GUI, CLI, or AI through MCP. Lightweight Tauri 2 + Go (~8.5 MB on Windows, ~19 MB `.deb`/`.rpm` on Linux, ~58 MB Universal `.dmg` on macOS). MIT license. Zero telemetry.
 
 ## Why unfetch?
 
@@ -28,7 +28,7 @@ unfetch is the download engine that finishes what your browser starts. Fast mult
 | **1000+ Video Sites (`yt-dlp`)** | ✅ | ❌ | ❌ | ✅ | ❌ |
 | **FTP / FTPS / SFTP & ed2k** | ✅ | ⚠️ FTP only | ⚠️ FTP only | ❌ | ❌ |
 | **AI Agent Native (MCP Server + Claude Skills)** | ✅ (19 tools) | ❌ | ❌ | ❌ | ❌ |
-| **Active Maintenance & Installer Size** | ✅ (~8 MB, Tauri 2 + Go) | ❌ (Stalled, Electron) | Paid | Paid | ✅ (~40 MB Qt) |
+| **Active Maintenance & Installer Size** | ✅ (Win ~8.5 MB / Linux `.deb` ~19 MB / macOS Univ ~58 MB) | ❌ (Stalled, Electron) | Paid | Paid | ✅ (~40 MB Qt) |
 
 ## Features
 
@@ -43,7 +43,7 @@ unfetch is the download engine that finishes what your browser starts. Fast mult
 - **Completion hooks** — webhook POST or shell exec on done — pipe into Home Assistant / n8n / anything.
 - **Task templates & dependency chains** — per-site Cookie/UA presets, wait-for-other-task, scheduled start times, per-hour bandwidth schedule.
 - **6 themes & 14 languages** — Cream Light (default for new users), Deep Indigo, Light Paper, Forest Night, Cyberpunk, Mono Gray — switch live without restart.
-- **Privacy first** — no ads, no telemetry, no login, no infohash uploads.
+- **Privacy first** — no third-party ads, no telemetry, no login, no infohash uploads. (The sidebar may show compact links to the maintainer's own open-source/indie sister apps from `unfetch.org/ads.json`.)
 
 ## Install
 
@@ -149,7 +149,7 @@ CI in `.github/workflows/release.yml` only builds **Windows + Linux** — macOS 
 
 ## Support development
 
-unfetch is built and maintained by one developer. If it saves you time, sponsorship helps keep it alive:
+unfetch is built and maintained by one developer (`@guangtoutong`; personal sponsor/PayPal accounts are `@zhitongblog` / `solomdapp`). If it saves you time, sponsorship helps keep it alive:
 
 - [**GitHub Sponsors**](https://github.com/sponsors/zhitongblog) — international, monthly or one-time (Stripe)
 - [**PayPal**](https://paypal.me/solomdapp) — worldwide one-time tip

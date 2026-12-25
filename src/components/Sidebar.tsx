@@ -246,11 +246,11 @@ export const Sidebar: React.FC = () => {
   )
 }
 
-// 侧栏底部的紧凑广告组件 — 替代之前抢屏的底部 AdBanner。
-// 单次会话可点 ✕ 隐藏(localStorage 不持久,关闭再开还会显示)。
+// 侧栏底部的紧凑推荐位 — 作者自家产品链接。
+// 点 ✕ 隐藏后通过 localStorage 永久记住，不再重复打扰。
 const SidebarAds: React.FC = () => {
   const [ads, setAds] = useState<AdItem[]>([])
-  const [dismissed, setDismissed] = useState(() => sessionStorage.getItem('unfetch.ads.hide') === '1')
+  const [dismissed, setDismissed] = useState(() => localStorage.getItem('unfetch.ads.hide') === '1')
 
   useEffect(() => {
     if (dismissed) return
@@ -260,7 +260,7 @@ const SidebarAds: React.FC = () => {
   if (dismissed || ads.length === 0) return null
 
   const dismiss = () => {
-    sessionStorage.setItem('unfetch.ads.hide', '1')
+    localStorage.setItem('unfetch.ads.hide', '1')
     setDismissed(true)
   }
 
@@ -268,7 +268,7 @@ const SidebarAds: React.FC = () => {
     <div style={{ padding: '8px 6px 0', display: 'flex', flexDirection: 'column', gap: 6, position: 'relative' }}>
       <button
         onClick={dismiss}
-        title="隐藏(本次会话)"
+        title="不再显示"
         style={{
           position: 'absolute',
           top: 4,

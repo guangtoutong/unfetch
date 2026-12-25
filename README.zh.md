@@ -14,7 +14,7 @@
 
 ---
 
-unfetch 是把浏览器没下完的活接走的下载引擎。多镜像 HTTP + Metalink 高速并发、原生 BT/磁力（支持**边下边播**与**木马文件自动拦截**）、原生 HLS (`.m3u8`) 与 MPEG-DASH (`.mpd`) 流媒体合并、yt-dlp 集成的 1000+ 视频网站、RSS 自动订阅、完成钩子、token 鉴权的远程 Web UI —— GUI、CLI、AI (MCP) 都能驱动。约 8 MB 安装包，MIT 许可，默认零遥测。
+unfetch 是把浏览器没下完的活接走的下载引擎。多镜像 HTTP + Metalink 高速并发、原生 BT/磁力（支持**边下边播**与**木马文件自动拦截**）、原生 HLS (`.m3u8`) 与 MPEG-DASH (`.mpd`) 流媒体合并、yt-dlp 集成的 1000+ 视频网站、RSS 自动订阅、完成钩子、token 鉴权的远程 Web UI —— GUI、CLI、AI (MCP) 都能驱动。基于 Go + Tauri 2（Windows 安装包 ~8.5 MB / Linux `.deb`/`.rpm` ~19 MB / macOS Universal `.dmg` ~58 MB），MIT 许可，默认零遥测。
 
 ## 为什么选择 unfetch？
 
@@ -28,7 +28,7 @@ unfetch 是把浏览器没下完的活接走的下载引擎。多镜像 HTTP + M
 | **1000+ 视频网站 (`yt-dlp`)** | ✅ | ❌ | ❌ | ✅ | ❌ |
 | **FTP / FTPS / SFTP 与 ed2k** | ✅ | ⚠️ 仅 FTP | ⚠️ 仅 FTP | ❌ | ❌ |
 | **AI Agent 原生 (MCP Server + Claude Skills)** | ✅ (19 个工具) | ❌ | ❌ | ❌ | ❌ |
-| **活跃维护与安装包体积** | ✅ (~8 MB, Tauri 2 + Go) | ❌ (已停更, Electron) | 付费 | 付费 | ✅ (~40 MB Qt) |
+| **活跃维护与安装包体积** | ✅ (Win ~8.5 MB / Linux `.deb` ~19 MB / macOS Univ ~58 MB) | ❌ (已停更, Electron) | 付费 | 付费 | ✅ (~40 MB Qt) |
 
 ## 核心功能
 
@@ -43,7 +43,7 @@ unfetch 是把浏览器没下完的活接走的下载引擎。多镜像 HTTP + M
 - **完成钩子** — Webhook POST 或 Shell exec —— 任务完成接 Home Assistant / n8n / 任意自动化流程。
 - **任务模板和依赖链** — 按站点预设 Cookie / UA，任务依赖链等待前置完成，定时启动，按小时带宽计划。
 - **6 套主题与 14 种语言** — 乳白（新用户默认）、深邃靛蓝、亮色纸张、森林暗夜、赛博朋克、极简灰白 —— 一键切换无需重启。
-- **隐私至上** — 无广告、无遥测、无登录、不上传 infohash。
+- **隐私至上** — 无第三方广告、无遥测、无登录、不上传 infohash。（侧栏底部可能展示作者自家其他项目的紧凑推荐位，数据来自 `unfetch.org/ads.json`。）
 
 ## 安装
 
@@ -149,7 +149,7 @@ CI(`.github/workflows/release.yml`)**只构建 Windows + Linux** —— macOS �
 
 ## 支持开发
 
-unfetch 由一位开发者业余维护。如果它帮你省了时间,欢迎赞助让项目继续走下去:
+unfetch 由一位开发者业余维护（仓库账号 `@guangtoutong`，作者个人赞助/PayPal 账号为 `@zhitongblog` / `solomdapp`）。如果它帮你省了时间,欢迎赞助让项目继续走下去:
 
 - [**GitHub Sponsors**](https://github.com/sponsors/zhitongblog) — 面向国际,月付或一次性(Stripe)
 - [**PayPal**](https://paypal.me/solomdapp) — 海外一次性打赏
