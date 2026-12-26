@@ -16,6 +16,17 @@
 
 unfetch is the download engine that finishes what your browser starts. Fast multi-mirror HTTP + Metalink, real BT/magnet support with **live sequential streaming** and **malware file filtering**, native HLS (`.m3u8`) & MPEG-DASH (`.mpd`), 1000+ video sites via yt-dlp, RSS subscriptions, completion hooks, and a token-secured remote Web UI — all driven by GUI, CLI, or AI through MCP. Lightweight Tauri 2 + Go (~8.5 MB on Windows, ~19 MB `.deb`/`.rpm` on Linux, ~58 MB Universal `.dmg` on macOS). MIT license. Zero telemetry.
 
+<p align="center">
+  <img src="website/public/demo/unfetch-main-light.png" alt="unfetch Cream Light UI" width="49%" />
+  <img src="website/public/demo/unfetch-main-dark.png" alt="unfetch Deep Indigo UI" width="49%" />
+</p>
+
+<p align="center">
+  <img src="website/public/demo/unfetch-themes.gif" alt="unfetch live theme switching" width="82%" />
+  <br />
+  <sub>6 live-switchable themes · HTTP / BT / Magnet / HLS / MPEG-DASH / SFTP / yt-dlp · Zero restarts</sub>
+</p>
+
 ## Why unfetch?
 
 | Capability | **unfetch** | Motrix | IDM | Downie | qBittorrent |

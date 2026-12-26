@@ -16,6 +16,17 @@
 
 unfetch 是把浏览器没下完的活接走的下载引擎。多镜像 HTTP + Metalink 高速并发、原生 BT/磁力（支持**边下边播**与**木马文件自动拦截**）、原生 HLS (`.m3u8`) 与 MPEG-DASH (`.mpd`) 流媒体合并、yt-dlp 集成的 1000+ 视频网站、RSS 自动订阅、完成钩子、token 鉴权的远程 Web UI —— GUI、CLI、AI (MCP) 都能驱动。基于 Go + Tauri 2（Windows 安装包 ~8.5 MB / Linux `.deb`/`.rpm` ~19 MB / macOS Universal `.dmg` ~58 MB），MIT 许可，默认零遥测。
 
+<p align="center">
+  <img src="website/public/demo/unfetch-main-zh.png" alt="unfetch 中文主界面" width="49%" />
+  <img src="website/public/demo/unfetch-main-dark.png" alt="unfetch 深邃靛蓝主题" width="49%" />
+</p>
+
+<p align="center">
+  <img src="website/public/demo/unfetch-themes.gif" alt="unfetch 多主题实时切换演示" width="82%" />
+  <br />
+  <sub>内置 6 套主题实时切换 · HTTP / BT / 磁力 / HLS / MPEG-DASH / SFTP / yt-dlp · 无需重启</sub>
+</p>
+
 ## 为什么选择 unfetch？
 
 | 能力对比 | **unfetch** | Motrix | IDM | Downie | qBittorrent |
