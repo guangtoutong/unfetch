@@ -1386,11 +1386,7 @@ private fun openDownloadedFile(context: Context, task: DownloadTask) {
 }
 
 private fun openStreamUrl(context: Context, streamUrl: String) {
-    val intent = Intent(Intent.ACTION_VIEW).apply {
-        setDataAndType(Uri.parse(streamUrl), "video/*")
-    }
-    runCatching { context.startActivity(Intent.createChooser(intent, "选择播放器边下边播")) }
-        .onFailure { Toast.makeText(context, "请安装 VLC / MX Player 等播放器", Toast.LENGTH_SHORT).show() }
+    VideoPlayerActivity.launchStream(context, streamUrl)
 }
 
 private fun shareDownloadedFile(context: Context, task: DownloadTask) {

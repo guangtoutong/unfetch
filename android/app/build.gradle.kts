@@ -112,6 +112,13 @@ dependencies {
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
     implementation("io.coil-kt:coil-compose:2.7.0")
 
+    // 内置 Media3 ExoPlayer（支持硬解、流畅拖动、HLS/DASH 边下边播、倍速/静音/循环）
+    val media3Version = "1.5.1"
+    implementation("androidx.media3:media3-exoplayer:$media3Version")
+    implementation("androidx.media3:media3-exoplayer-hls:$media3Version")
+    implementation("androidx.media3:media3-exoplayer-dash:$media3Version")
+    implementation("androidx.media3:media3-ui:$media3Version")
+
     // 内置 Python + yt-dlp + FFmpeg（支持 X / YouTube / Bilibili / TikTok / 1000+ 网站 + 在线热更新）
     val youtubedlAndroid = "0.18.1"
     implementation("io.github.junkfood02.youtubedl-android:library:$youtubedlAndroid")
