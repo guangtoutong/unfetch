@@ -27,6 +27,19 @@ const VERSION = '0.4.0'
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={s.meta.description} />
+  <link rel="canonical" href={`https://unfetch.org${currentPath}`} />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="unfetch" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={s.meta.description} />
+  <meta property="og:url" content={`https://unfetch.org${currentPath}`} />
+  <meta property="og:image" content="https://unfetch.org/demo/social-preview.png" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="640" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={s.meta.description} />
+  <meta name="twitter:image" content="https://unfetch.org/demo/social-preview.png" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <style is:global>
     :root {

@@ -77,7 +77,7 @@ interface Strings {
 const en: Strings = {
   meta: {
     title: 'unfetch — A modern download manager for humans and AI',
-    description: 'Multi-threaded HTTP with mirror fan-out, FTP/SFTP, BT / magnet, ed2k, 1000+ video sites, RSS, remote Web UI, 6 themes, AI-ready via 17 MCP tools. Open source.',
+    description: 'Multi-threaded HTTP with mirror fan-out, FTP/SFTP, BT / magnet, ed2k, 1000+ video sites, RSS, remote Web UI, 6 themes, AI-ready via 19 MCP tools. Open source.',
   },
   nav: { home: 'Home', download: 'Download', sponsor: 'Sponsor', mcp: 'MCP', github: 'GitHub' },
   hero: {
@@ -91,7 +91,7 @@ const en: Strings = {
     allPlatforms: 'See all platforms ↓',
     mcp: 'Use with AI (MCP)',
     requirements: 'Windows 10+ · macOS 11+ · Linux x64 · Android 8+',
-    chips: ['⚡ Multi-mirror HTTP', '📱 Android Full App', '🧲 BT / Magnet', '📂 FTP / SFTP / ed2k', '🎬 1000+ sites', '🤖 17 MCP Tools', '🌐 Remote Web UI'],
+    chips: ['⚡ Multi-mirror HTTP', '📱 Android Full App', '🧲 BT / Magnet', '📂 FTP / SFTP / ed2k', '🎬 1000+ sites', '🤖 19 MCP Tools', '🌐 Remote Web UI'],
   },
   features: {
     title: 'Everything a download manager should be',
@@ -99,7 +99,7 @@ const en: Strings = {
       { title: 'Multi-mirror HTTP & FTP/SFTP', desc: 'Up to 32 threads × multiple mirror URLs, automatic fallback, resume, SHA256/MD5 verification, plus native FTP/FTPS/SFTP and ed2k support.' },
       { title: 'BT / Magnet, done right', desc: '35 public trackers, IPv6 + WebTorrent, file picker before download, peer & seeder stats, auto uTP fallback for throttled ISPs.' },
       { title: '1000+ video sites', desc: 'YouTube, Bilibili, TikTok, X and the rest — via yt-dlp.' },
-      { title: 'AI-native (17 MCP Tools)', desc: 'add_task, detect_url, preview_torrent, wait_for_task, progress notifications & 4 Claude Skills — from any MCP host.' },
+      { title: 'AI-native (19 MCP Tools)', desc: 'add_task, detect_url, preview_torrent, wait_for_task, progress notifications & 4 Claude Skills — from any MCP host.' },
       { title: 'Remote Web UI', desc: 'Token-secured Web UI on 0.0.0.0 — manage downloads from your phone or remote box. QR-shareable.' },
       { title: 'RSS auto-fetch', desc: 'Subscribe with regex filters; new items get queued automatically. GUID deduped.' },
       { title: 'Completion hooks', desc: 'Webhook POST or shell exec on done — pipe into your automation (Home Assistant, n8n, anything).' },
@@ -147,7 +147,7 @@ const en: Strings = {
 const zh: Strings = {
   meta: {
     title: 'unfetch — 为人和 AI 设计的下载管理器',
-    description: '多线程 HTTP（多镜像并发）、FTP/SFTP、BT 磁力、ed2k、1000+ 视频网站、RSS、远程 Web UI、6 套皮肤、17 个 MCP AI 工具。开源免费。',
+    description: '多线程 HTTP（多镜像并发）、FTP/SFTP、BT 磁力、ed2k、1000+ 视频网站、RSS、远程 Web UI、6 套皮肤、19 个 MCP AI 工具。开源免费。',
   },
   nav: { home: '首页', download: '下载', sponsor: '赞助', mcp: 'MCP', github: 'GitHub' },
   hero: {
@@ -161,7 +161,7 @@ const zh: Strings = {
     allPlatforms: '查看所有平台 ↓',
     mcp: '在 AI 里使用 (MCP)',
     requirements: 'Windows 10+ · macOS 11+ · Linux x64 · Android 8+',
-    chips: ['⚡ 多镜像 HTTP', '📱 Android 全功能版', '🧲 BT / 磁力', '📂 FTP / SFTP / ed2k', '🎬 1000+ 视频网站', '🤖 17 个 MCP 工具', '🌐 远程 Web UI'],
+    chips: ['⚡ 多镜像 HTTP', '📱 Android 全功能版', '🧲 BT / 磁力', '📂 FTP / SFTP / ed2k', '🎬 1000+ 视频网站', '🤖 19 个 MCP 工具', '🌐 远程 Web UI'],
   },
   features: {
     title: '下载管理器该有的样子',
@@ -169,7 +169,7 @@ const zh: Strings = {
       { title: '多镜像 HTTP 与 FTP/SFTP', desc: '最多 32 线程 × 多镜像 URL 并发、失败自动 fallback、断点续传、SHA256 / MD5 校验，原生支持 FTP / FTPS / SFTP 与 ed2k。' },
       { title: 'BT / 磁力 全套', desc: '35 个公共 tracker、IPv6 + WebTorrent、下载前选文件、显示 peer 和做种数、ISP 屏蔽时自动切 uTP。' },
       { title: '1000+ 视频网站', desc: '通过 yt-dlp 支持 YouTube、B 站、抖音、X 等。' },
-      { title: 'AI 原生 (17 个 MCP 工具)', desc: 'add_task / detect_url / preview_torrent / wait_for_task / 进度通知 + 4 个 Claude Skills — 任意 MCP 宿主可调，无锁定。' },
+      { title: 'AI 原生 (19 个 MCP 工具)', desc: 'add_task / detect_url / preview_torrent / wait_for_task / 进度通知 + 4 个 Claude Skills — 任意 MCP 宿主可调，无锁定。' },
       { title: '远程 Web UI', desc: '0.0.0.0 + token 鉴权 — 用手机或远程机器管理下载，可生成访问链接分享。' },
       { title: 'RSS 自动订阅', desc: '订阅源加正则过滤，新条目自动入队，GUID 去重持久化。' },
       { title: '完成钩子', desc: 'Webhook POST 或 Shell exec — 任务完成接入 Home Assistant / n8n 等自动化流程。' },
@@ -231,7 +231,7 @@ const ja: Strings = {
     downloadForLinux: 'Linux 版をダウンロード',
     allPlatforms: 'すべてのプラットフォームを見る ↓',
     mcp: 'AI で使う (MCP)',
-    requirements: 'Windows 10+ · macOS 11+ · Linux x64 · 約 8 MB',
+    requirements: 'Windows 10+ · macOS 11+ · Linux x64 · Win ~8.5 MB / Linux .deb ~19 MB / macOS ~58 MB',
     chips: ['⚡ マルチミラー HTTP', '🧲 BT / マグネット', '🎬 1000+ サイト', '🤖 MCP 対応', '🌐 リモート Web UI', '🎨 5 テーマ'],
   },
   features: {
@@ -302,7 +302,7 @@ const ko: Strings = {
     downloadForLinux: 'Linux 다운로드',
     allPlatforms: '모든 플랫폼 보기 ↓',
     mcp: 'AI에서 사용 (MCP)',
-    requirements: 'Windows 10+ · macOS 11+ · Linux x64 · 약 8 MB',
+    requirements: 'Windows 10+ · macOS 11+ · Linux x64 · Win ~8.5 MB / Linux .deb ~19 MB / macOS ~58 MB',
     chips: ['⚡ 멀티 미러 HTTP', '🧲 BT / 마그넷', '🎬 1000+ 사이트', '🤖 MCP 네이티브', '🌐 원격 Web UI', '🎨 5 가지 테마'],
   },
   features: {
@@ -373,7 +373,7 @@ const de: Strings = {
     downloadForLinux: 'Für Linux herunterladen',
     allPlatforms: 'Alle Plattformen anzeigen ↓',
     mcp: 'Mit KI nutzen (MCP)',
-    requirements: 'Windows 10+ · macOS 11+ · Linux x64 · ca. 8 MB',
+    requirements: 'Windows 10+ · macOS 11+ · Linux x64 · Win ~8.5 MB / Linux .deb ~19 MB / macOS ~58 MB',
     chips: ['⚡ Multi-Mirror HTTP', '🧲 BT / Magnet', '🎬 1000+ Seiten', '🤖 MCP-nativ', '🌐 Remote Web-UI', '🎨 5 Themes'],
   },
   features: {
@@ -444,7 +444,7 @@ const fr: Strings = {
     downloadForLinux: 'Télécharger pour Linux',
     allPlatforms: 'Voir toutes les plateformes ↓',
     mcp: 'Utiliser avec IA (MCP)',
-    requirements: 'Windows 10+ · macOS 11+ · Linux x64 · ~8 Mo',
+    requirements: 'Windows 10+ · macOS 11+ · Linux x64 · Win ~8.5 MB / Linux .deb ~19 MB / macOS ~58 MB',
     chips: ['⚡ HTTP multi-miroir', '🧲 BT / Magnet', '🎬 1000+ sites', '🤖 MCP natif', '🌐 UI Web distante', '🎨 5 thèmes'],
   },
   features: {
@@ -515,7 +515,7 @@ const es: Strings = {
     downloadForLinux: 'Descargar para Linux',
     allPlatforms: 'Ver todas las plataformas ↓',
     mcp: 'Usar con IA (MCP)',
-    requirements: 'Windows 10+ · macOS 11+ · Linux x64 · ~8 MB',
+    requirements: 'Windows 10+ · macOS 11+ · Linux x64 · Win ~8.5 MB / Linux .deb ~19 MB / macOS ~58 MB',
     chips: ['⚡ HTTP multi-espejo', '🧲 BT / Magnet', '🎬 1000+ sitios', '🤖 MCP nativo', '🌐 UI Web remota', '🎨 5 temas'],
   },
   features: {
@@ -586,7 +586,7 @@ const pt: Strings = {
     downloadForLinux: 'Baixar para Linux',
     allPlatforms: 'Ver todas as plataformas ↓',
     mcp: 'Usar com IA (MCP)',
-    requirements: 'Windows 10+ · macOS 11+ · Linux x64 · ~8 MB',
+    requirements: 'Windows 10+ · macOS 11+ · Linux x64 · Win ~8.5 MB / Linux .deb ~19 MB / macOS ~58 MB',
     chips: ['⚡ HTTP multi-mirror', '🧲 BT / Magnet', '🎬 1000+ sites', '🤖 MCP nativo', '🌐 UI Web remota', '🎨 5 temas'],
   },
   features: {
@@ -657,7 +657,7 @@ const it: Strings = {
     downloadForLinux: 'Scarica per Linux',
     allPlatforms: 'Vedi tutte le piattaforme ↓',
     mcp: 'Usa con IA (MCP)',
-    requirements: 'Windows 10+ · macOS 11+ · Linux x64 · ~8 MB',
+    requirements: 'Windows 10+ · macOS 11+ · Linux x64 · Win ~8.5 MB / Linux .deb ~19 MB / macOS ~58 MB',
     chips: ['⚡ HTTP multi-mirror', '🧲 BT / Magnet', '🎬 1000+ siti', '🤖 MCP nativo', '🌐 UI Web remota', '🎨 5 temi'],
   },
   features: {
@@ -728,7 +728,7 @@ const pl: Strings = {
     downloadForLinux: 'Pobierz dla Linux',
     allPlatforms: 'Zobacz wszystkie platformy ↓',
     mcp: 'Użyj z AI (MCP)',
-    requirements: 'Windows 10+ · macOS 11+ · Linux x64 · ~8 MB',
+    requirements: 'Windows 10+ · macOS 11+ · Linux x64 · Win ~8.5 MB / Linux .deb ~19 MB / macOS ~58 MB',
     chips: ['⚡ Wielo-mirror HTTP', '🧲 BT / Magnet', '🎬 1000+ stron', '🤖 MCP natywne', '🌐 Zdalny Web UI', '🎨 5 motywów'],
   },
   features: {
@@ -799,7 +799,7 @@ const nl: Strings = {
     downloadForLinux: 'Download voor Linux',
     allPlatforms: 'Alle platformen bekijken ↓',
     mcp: 'Gebruik met AI (MCP)',
-    requirements: 'Windows 10+ · macOS 11+ · Linux x64 · ~8 MB',
+    requirements: 'Windows 10+ · macOS 11+ · Linux x64 · Win ~8.5 MB / Linux .deb ~19 MB / macOS ~58 MB',
     chips: ['⚡ Multi-mirror HTTP', '🧲 BT / Magnet', '🎬 1000+ sites', '🤖 MCP-native', '🌐 Externe Web-UI', '🎨 5 thema\'s'],
   },
   features: {
@@ -870,7 +870,7 @@ const tr: Strings = {
     downloadForLinux: 'Linux için indir',
     allPlatforms: 'Tüm platformları gör ↓',
     mcp: 'YZ ile kullan (MCP)',
-    requirements: 'Windows 10+ · macOS 11+ · Linux x64 · ~8 MB',
+    requirements: 'Windows 10+ · macOS 11+ · Linux x64 · Win ~8.5 MB / Linux .deb ~19 MB / macOS ~58 MB',
     chips: ['⚡ Çoklu ayna HTTP', '🧲 BT / Magnet', '🎬 1000+ site', '🤖 MCP yerel', '🌐 Uzaktan Web', '🎨 5 tema'],
   },
   features: {
@@ -941,7 +941,7 @@ const sv: Strings = {
     downloadForLinux: 'Ladda ner för Linux',
     allPlatforms: 'Se alla plattformar ↓',
     mcp: 'Använd med AI (MCP)',
-    requirements: 'Windows 10+ · macOS 11+ · Linux x64 · ~8 MB',
+    requirements: 'Windows 10+ · macOS 11+ · Linux x64 · Win ~8.5 MB / Linux .deb ~19 MB / macOS ~58 MB',
     chips: ['⚡ Multi-spegel HTTP', '🧲 BT / Magnet', '🎬 1000+ sajter', '🤖 MCP-native', '🌐 Fjärr-webb-UI', '🎨 5 teman'],
   },
   features: {
@@ -1012,7 +1012,7 @@ const uk: Strings = {
     downloadForLinux: 'Завантажити для Linux',
     allPlatforms: 'Усі платформи ↓',
     mcp: 'Використати зі ШІ (MCP)',
-    requirements: 'Windows 10+ · macOS 11+ · Linux x64 · ~8 МБ',
+    requirements: 'Windows 10+ · macOS 11+ · Linux x64 · Win ~8.5 MB / Linux .deb ~19 MB / macOS ~58 MB',
     chips: ['⚡ Багатодзеркальний HTTP', '🧲 BT / Magnet', '🎬 1000+ сайтів', '🤖 MCP-нативно', '🌐 Віддалений Web UI', '🎨 5 тем'],
   },
   features: {

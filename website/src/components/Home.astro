@@ -312,7 +312,7 @@ const featureBadges = [
         <div class="showcase-pane" data-pane="mcp">
           <div class="mock-terminal">
             <div class="mock-terminal__head">
-              <span>Claude Desktop / Cursor / Claude Code ↔ <code>unfetch --mcp</code> (17 tools)</span>
+              <span>Claude Desktop / Cursor / Claude Code ↔ <code>unfetch --mcp</code> (19 tools)</span>
               <span style="color:#4ade80;">● Connected via stdio</span>
             </div>
             <div class="mock-terminal__body">
@@ -371,7 +371,7 @@ const featureBadges = [
         <div class="arch-pills">
           <span class="arch-pill">🖥️ Tauri 2 GUI + Mini Window</span>
           <span class="arch-pill">⌨️ <code>unfetch</code> CLI</span>
-          <span class="arch-pill">🤖 <code>--mcp</code> (17 AI Tools)</span>
+          <span class="arch-pill">🤖 <code>--mcp</code> (19 AI Tools)</span>
           <span class="arch-pill">📱 0.0.0.0 Remote Web UI</span>
         </div>
       </div>
@@ -392,6 +392,28 @@ const featureBadges = [
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- Real App Screenshots & Live Themes -->
+<section class="demo-gallery-section" style="padding: 56px 0 12px;">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-eyebrow">{isZh ? '真实界面' : 'IN ACTION'}</span>
+      <h2 class="section-title">{isZh ? '6 套主题实时切换，原生桌面体验' : 'Clean native UI with 6 live-switchable themes'}</h2>
+      <p class="section-sub">{isZh ? '基于真实 Tauri 2 + React 界面截图，支持深浅色与极客主题即时切换' : 'Real screenshots from the Tauri 2 + React desktop app — switch themes instantly without restarting.'}</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-bottom: 18px;">
+      <figure style="margin: 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow-md); background: var(--bg-2);">
+        <img src={isZh ? '/demo/unfetch-main-zh.png' : '/demo/unfetch-main-light.png'} alt={isZh ? 'unfetch 乳白亮色主题主界面' : 'unfetch Cream Light theme'} loading="lazy" style="display: block; width: 100%; height: auto;" />
+      </figure>
+      <figure style="margin: 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow-md); background: var(--bg-2);">
+        <img src="/demo/unfetch-main-dark.png" alt={isZh ? 'unfetch 深邃靛蓝暗色主题' : 'unfetch Deep Indigo dark theme'} loading="lazy" style="display: block; width: 100%; height: auto;" />
+      </figure>
+    </div>
+    <figure style="margin: 0 auto; max-width: 920px; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow-md); background: var(--bg-2);">
+      <img src="/demo/unfetch-themes.gif" alt={isZh ? 'unfetch 多主题实时切换动画' : 'unfetch live theme switching animation'} loading="lazy" style="display: block; width: 100%; height: auto;" />
+    </figure>
   </div>
 </section>
 
