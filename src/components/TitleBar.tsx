@@ -73,25 +73,20 @@ export const TitleBar: React.FC = () => {
           WebkitAppRegion: 'drag' as React.CSSProperties['WebkitAppRegion'],
         }}
       >
-        {/* U + fetch logo */}
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+        {/* Refined Concept B logo mark */}
+        <svg width="22" height="22" viewBox="0 0 512 512" fill="none">
           <defs>
-            <linearGradient id="u-grad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#6366f1" />
-              <stop offset="100%" stopColor="#8b5cf6" />
-            </linearGradient>
-            <linearGradient id="arr-grad" x1="0.5" y1="0" x2="0.5" y2="1">
-              <stop offset="0%" stopColor="#fde047" />
-              <stop offset="100%" stopColor="#f59e0b" />
+            <linearGradient id="unfetch-logo-bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#9333ea" />
+              <stop offset="52%" stopColor="#6d28d9" />
+              <stop offset="100%" stopColor="#3730a3" />
             </linearGradient>
           </defs>
-          {/* U 形（双层壁） */}
-          <path
-            d="M3 3 L3 13.5 Q3 19 12 19 Q21 19 21 13.5 L21 3 L17 3 L17 13.2 Q17 15.5 12 15.5 Q7 15.5 7 13.2 L7 3 Z"
-            fill="url(#u-grad)"
-          />
-          {/* 实心粗箭头 */}
-          <path d="M10 4 L14 4 L14 10.5 L17 10.5 L12 16 L7 10.5 L10 10.5 Z" fill="url(#arr-grad)" />
+          <rect width="512" height="512" rx="116" fill="url(#unfetch-logo-bg)" />
+          <path d="M128 192 V282 C128 349 183 398 256 398 C329 398 384 349 384 282 V192" fill="none" stroke="#fff" strokeWidth="52" strokeLinecap="round" />
+          <path d="M256 106 V254" fill="none" stroke="#fff" strokeWidth="44" strokeLinecap="round" />
+          <path d="M196 202 L256 266 L316 202" fill="none" stroke="#fff" strokeWidth="44" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="256" cy="336" r="17" fill="#ddd6fe" />
         </svg>
         <span
           style={{

@@ -542,26 +542,28 @@ export const TaskItem = forwardRef<HTMLDivElement, TaskItemProps>(function TaskI
       style={{
         background: hovered || menuPos ? 'var(--bg-card-hover)' : 'var(--bg-card)',
         border: `1px solid ${hovered || menuPos ? 'var(--border-strong)' : 'var(--border)'}`,
-        borderRadius: 12,
-        padding: '12px 14px',
-        transition: 'background 0.15s, border-color 0.15s, box-shadow 0.15s',
-        boxShadow: hovered || menuPos ? '0 2px 20px rgba(99,102,241,0.08)' : 'none',
+        borderRadius: 14,
+        padding: '14px 16px',
+        transition: 'background 0.16s ease, border-color 0.16s ease, box-shadow 0.18s ease, transform 0.16s ease',
+        boxShadow: hovered || menuPos
+          ? '0 8px 24px -8px rgba(var(--primary-rgb), 0.18), 0 2px 6px rgba(0, 0, 0, 0.06)'
+          : '0 1px 2px rgba(0, 0, 0, 0.04)',
       }}
     >
       {/* 主信息行 */}
-      <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10, marginBottom: 8 }}>
+      <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12, marginBottom: 10 }}>
         {/* 文件图标 */}
         <div
           style={{
-            width: 36,
-            height: 36,
-            borderRadius: 8,
-            background: 'rgba(99,102,241,0.08)',
+            width: 40,
+            height: 40,
+            borderRadius: 10,
+            background: 'rgba(var(--primary-rgb), 0.09)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             flexShrink: 0,
-            border: '1px solid var(--border)',
+            border: '1px solid rgba(var(--primary-rgb), 0.14)',
           }}
         >
           <FileIcon filename={task.filename} type={task.type} />
