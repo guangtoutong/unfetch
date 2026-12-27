@@ -118,6 +118,11 @@ import app.unfetch.android.model.VideoInfoPreview
 import app.unfetch.android.ui.theme.UnfetchError
 import app.unfetch.android.ui.theme.UnfetchSuccess
 import app.unfetch.android.ui.theme.UnfetchTheme
+import app.unfetch.android.util.DuplicateVideoCleaner
+import app.unfetch.android.util.DuplicateVideoMatch
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import app.unfetch.android.ui.theme.UnfetchWarning
 import app.unfetch.android.util.UpdateChecker
 import coil.compose.AsyncImage
@@ -160,6 +165,9 @@ private fun UnfetchMainScreen(coordinator: DownloadCoordinator) {
     var showAddDialog by remember { mutableStateOf(false) }
     var showTopMenu by remember { mutableStateOf(false) }
     var pendingDeleteTask by remember { mutableStateOf<DownloadTask?>(null) }
+    var duplicateMatches by remember { mutableStateOf<List<DuplicateVideoMatch>?>(null) }
+    var scanningDuplicates by remember { mutableStateOf(false) }
+    val mainScope = rememberCoroutineScope()
 
     val notifLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission()
@@ -296,6 +304,26 @@ private fun UnfetchMainScreen(coordinator: DownloadCoordinator) {
                                     }
                                 )
                                 DropdownMenuItem(
+                                    text = { Text(if (scanningDuplicates) "正在扫描重复视频…" else "清理重复视频") },
+                                    leadingIcon = { Icon(Icons.Default.DeleteSweep, null) },
+                                    enabled = !scanningDuplicates,
+                                    onClick = {
+                                        showTopMenu = false
+                                        scanningDuplicates = true
+                                        mainScope.launch {
+                                            val found = withContext(Dispatchers.IO) {
+                                                DuplicateVideoCleaner.findDuplicates(tasks)
+                                            }
+                                            scanningDuplicates = false
+                                            if (found.isEmpty()) {
+                                                Toast.makeText(context, "未发现重复视频", Toast.LENGTH_SHORT).show()
+                                            } else {
+                                                duplicateMatches = found
+                                            }
+                                        }
+                                    }
+                                )
+                                DropdownMenuItem(
                                     text = { Text("清空已完成记录") },
                                     leadingIcon = { Icon(Icons.Default.DeleteSweep, null) },
                                     onClick = {
@@ -400,6 +428,61 @@ private fun UnfetchMainScreen(coordinator: DownloadCoordinator) {
                         Toast.makeText(context, err.message ?: "添加失败", Toast.LENGTH_LONG).show()
                     }
                 )
+            }
+        )
+    }
+
+    duplicateMatches?.let { matches ->
+        val totalBytes = matches.sumOf { it.fileBytes }
+        AlertDialog(
+            onDismissRequest = { duplicateMatches = null },
+            title = { Text("发现 ${matches.size} 个重复视频") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(
+                        text = "每组已自动保留较大/较早的一份，删除后预计释放 ${UrlUtils.formatBytes(totalBytes)}：",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Spacer(Modifier.height(4.dp))
+                    matches.take(8).forEach { m ->
+                        Text(
+                            text = "• ${m.duplicate.title.ifBlank { File(m.duplicate.filePath).name }}（${UrlUtils.formatBytes(m.fileBytes)} · ${m.reason}）",
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            style = MaterialTheme.typography.bodySmall
+                        )
+                    }
+                    if (matches.size > 8) {
+                        Text(
+                            text = "… 还有 ${matches.size - 8} 个重复文件",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        matches.forEach { m ->
+                            coordinator.deleteTask(m.duplicate, deleteFile = true)
+                        }
+                        duplicateMatches = null
+                        Toast.makeText(
+                            context,
+                            "已删除 ${matches.size} 个重复视频，释放 ${UrlUtils.formatBytes(totalBytes)}",
+                            Toast.LENGTH_LONG
+                        ).show()
+                    }
+                ) {
+                    Text("删除重复（含文件）", color = UnfetchError)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { duplicateMatches = null }) {
+                    Text("取消")
+                }
             }
         )
     }
