@@ -498,7 +498,28 @@ private fun LocalTasksTab(
                         onResume = { coordinator.resumeOrRetry(task) },
                         onPrioritize = { coordinator.prioritizeTask(task) },
                         onDelete = { onRequestDelete(task) },
-                        onOpen = { openDownloadedFile(context, task) },
+                        onOpen = {
+                            if (VideoPlayerActivity.isVideoFile(task.filePath) && File(task.filePath).exists()) {
+                                val videoTasks = tasks.filter {
+                                    it.filePath.isNotBlank() &&
+                                        VideoPlayerActivity.isVideoFile(it.filePath) &&
+                                        File(it.filePath).exists()
+                                }
+                                val idx = videoTasks.indexOfFirst { it.id == task.id && it.engine == task.engine }
+                                if (idx >= 0) {
+                                    VideoPlayerActivity.launch(
+                                        context = context,
+                                        paths = videoTasks.map { it.filePath },
+                                        titles = videoTasks.map { it.title.ifBlank { File(it.filePath).name } },
+                                        startIndex = idx
+                                    )
+                                } else {
+                                    openDownloadedFile(context, task)
+                                }
+                            } else {
+                                openDownloadedFile(context, task)
+                            }
+                        },
                         onShare = { shareDownloadedFile(context, task) },
                         onStream = { url -> openStreamUrl(context, url) }
                     )

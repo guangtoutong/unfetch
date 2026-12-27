@@ -55,6 +55,13 @@
             </intent-filter>
         </activity>
 
+        <!-- 内置视频连播播放器：自动播放下一个、左右滑动切集、支持一键转外部播放器 -->
+        <activity
+            android:name=".ui.VideoPlayerActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:exported="false"
+            android:theme="@style/Theme.Unfetch" />
+
         <!-- 后台下载前台服务：同时承载 Go Core Daemon 与 yt-dlp 下载任务 -->
         <service
             android:name=".service.DownloadForegroundService"
