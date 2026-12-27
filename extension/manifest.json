@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "unfetch 下载助手",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "拦截浏览器下载并自动嗅探网页 HLS (.m3u8) / 视频流，附带 Cookie 与 Referer 一键发送给 unfetch",
   "permissions": [
     "downloads",
@@ -21,6 +21,13 @@
     "service_worker": "background.js",
     "type": "module"
   },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
   "action": {
     "default_popup": "popup.html",
     "default_title": "unfetch 下载助手",

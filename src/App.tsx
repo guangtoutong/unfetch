@@ -8,6 +8,7 @@ import { AddTaskDialog } from './components/AddTaskDialog'
 import { SettingsPanel } from './components/SettingsPanel'
 import { ClipboardPrompt } from './components/ClipboardPrompt'
 import { DropOverlay } from './components/DropOverlay'
+import { CommandPalette } from './components/CommandPalette'
 // AdBanner 现在挪到 Sidebar 底部紧凑展示,这里不再 import
 // import { AdBanner } from './components/AdBanner'
 import { useTaskStore } from './stores/taskStore'
@@ -15,8 +16,20 @@ import { useSettingsStore } from './stores/settingsStore'
 
 const App: React.FC = () => {
   const [addDialogOpen, setAddDialogOpen] = useState(false)
+  const [cmdOpen, setCmdOpen] = useState(false)
   const { startPolling, stopPolling } = useTaskStore()
   const { loadConfig } = useSettingsStore()
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault()
+        setCmdOpen((v) => !v)
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
 
   useEffect(() => {
     // 初始化：加载配置并开始轮询
@@ -55,7 +68,7 @@ const App: React.FC = () => {
         {/* 右侧内容区 */}
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden', minWidth: 0 }}>
           {/* 工具栏 */}
-          <Toolbar onAdd={() => setAddDialogOpen(true)} />
+          <Toolbar onAdd={() => setAddDialogOpen(true)} onOpenCommand={() => setCmdOpen(true)} />
 
           {/* 任务列表 */}
           <TaskList />
@@ -82,6 +95,13 @@ const App: React.FC = () => {
 
       {/* 拖拽下载提示 */}
       <DropOverlay />
+
+      {/* ⌘K 智能下载命令面板 */}
+      <CommandPalette
+        open={cmdOpen}
+        onClose={() => setCmdOpen(false)}
+        onOpenAddDialog={() => setAddDialogOpen(true)}
+      />
     </div>
   )
 }

@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"io"
 	"log/slog"
 	"net/http"
 	"os"
@@ -664,6 +665,111 @@ func (h *Handlers) GetDepsStatus(w http.ResponseWriter, r *http.Request) {
 			"yt_dlp": probeBin("yt-dlp", "--version"),
 			"ffmpeg": probeBin("ffmpeg", "-version"),
 		},
+	})
+}
+
+// InstallDep POST /deps/install
+// 一键下载官方 yt-dlp 二进制到 ~/.local/share/unfetch/bin/（MAS 版本禁用）
+func (h *Handlers) InstallDep(w http.ResponseWriter, r *http.Request) {
+	if types.AppStoreEdition {
+		writeError(w, http.StatusForbidden, "app store edition does not support installing external downloaders")
+		return
+	}
+
+	var req struct {
+		Name string `json:"name"`
+	}
+	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+		writeError(w, http.StatusBadRequest, "invalid json body")
+		return
+	}
+	if req.Name != "yt-dlp" && req.Name != "yt_dlp" {
+		writeError(w, http.StatusBadRequest, "only yt-dlp supports automatic install")
+		return
+	}
+
+	var asset string
+	binName := "yt-dlp"
+	switch runtime.GOOS {
+	case "darwin":
+		asset = "yt-dlp_macos"
+	case "windows":
+		asset = "yt-dlp.exe"
+		binName = "yt-dlp.exe"
+	case "linux":
+		if runtime.GOARCH == "arm64" {
+			asset = "yt-dlp_linux_aarch64"
+		} else {
+			asset = "yt-dlp_linux"
+		}
+	default:
+		writeError(w, http.StatusBadRequest, "unsupported platform: "+runtime.GOOS)
+		return
+	}
+
+	home, err := os.UserHomeDir()
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, "cannot resolve home directory: "+err.Error())
+		return
+	}
+	binDir := filepath.Join(home, ".local", "share", "unfetch", "bin")
+	if err := os.MkdirAll(binDir, 0o755); err != nil {
+		writeError(w, http.StatusInternalServerError, "cannot create bin directory: "+err.Error())
+		return
+	}
+	dest := filepath.Join(binDir, binName)
+	tmp := dest + ".tmp"
+
+	dlURL := "https://github.com/yt-dlp/yt-dlp/releases/latest/download/" + asset
+	ctx, cancel := context.WithTimeout(r.Context(), 2*time.Minute)
+	defer cancel()
+
+	httpReq, err := http.NewRequestWithContext(ctx, http.MethodGet, dlURL, nil)
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, err.Error())
+		return
+	}
+	httpReq.Header.Set("User-Agent", "unfetch-daemon/0.4")
+
+	client := &http.Client{Timeout: 2 * time.Minute}
+	resp, err := client.Do(httpReq)
+	if err != nil {
+		writeError(w, http.StatusBadGateway, "download failed: "+err.Error())
+		return
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusOK {
+		writeError(w, http.StatusBadGateway, fmt.Sprintf("unexpected status %d from github", resp.StatusCode))
+		return
+	}
+
+	f, err := os.OpenFile(tmp, os.O_CREATE|os.O_WRONLY|os.O_TRUNC, 0o755)
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, err.Error())
+		return
+	}
+	written, copyErr := io.Copy(f, resp.Body)
+	closeErr := f.Close()
+	if copyErr != nil || closeErr != nil {
+		_ = os.Remove(tmp)
+		if copyErr != nil {
+			writeError(w, http.StatusBadGateway, "write failed: "+copyErr.Error())
+		} else {
+			writeError(w, http.StatusInternalServerError, "close failed: "+closeErr.Error())
+		}
+		return
+	}
+	if err := os.Rename(tmp, dest); err != nil {
+		_ = os.Remove(tmp)
+		writeError(w, http.StatusInternalServerError, "rename failed: "+err.Error())
+		return
+	}
+
+	writeJSON(w, http.StatusOK, map[string]any{
+		"ok":    true,
+		"name":  "yt-dlp",
+		"path":  dest,
+		"bytes": written,
 	})
 }
 

@@ -5,6 +5,7 @@ import type { FilterType } from '../types'
 
 interface ToolbarProps {
   onAdd: () => void
+  onOpenCommand?: () => void
 }
 
 const filterLabelKeys: Record<FilterType, string> = {
@@ -17,7 +18,7 @@ const filterLabelKeys: Record<FilterType, string> = {
   trash: 'toolbar.title.trash',
 }
 
-export const Toolbar: React.FC<ToolbarProps> = ({ onAdd }) => {
+export const Toolbar: React.FC<ToolbarProps> = ({ onAdd, onOpenCommand }) => {
   const { filter, searchQuery, setSearchQuery, counts, tasks, emptyTrash, restoreAllTrashed, pauseAll, resumeAll } = useTaskStore()
   const { t } = useTranslation()
   const [searchFocused, setSearchFocused] = useState(false)
@@ -172,6 +173,14 @@ export const Toolbar: React.FC<ToolbarProps> = ({ onAdd }) => {
         </div>
       ) : (
         <div style={{ display: 'flex', gap: 8, flexShrink: 0, alignItems: 'center' }}>
+          {onOpenCommand && (
+            <BulkButton
+              onClick={onOpenCommand}
+              title="Cmd/Ctrl + K"
+            >
+              ⌘K
+            </BulkButton>
+          )}
           {showBulk && (
             <>
               <BulkButton

@@ -95,6 +95,7 @@ func NewRouter(mgr *queue.Manager, cfg *types.Config, saveCfg func(*types.Config
 
 	r.Get("/system-proxy", h.GetSystemProxy)
 	r.Get("/deps/status", h.GetDepsStatus)
+	r.Post("/deps/install", h.InstallDep)
 	r.Post("/torrent/preview", h.PreviewTorrent)
 
 	// 内嵌的 Web UI，挂载到 / 之外的所有未匹配路径

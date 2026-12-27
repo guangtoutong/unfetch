@@ -297,6 +297,7 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
       url: msg.url,
       filename: msg.filename,
       referrer: msg.referrer,
+      play_after: Boolean(msg.play_after),
     })
       .then((task) => sendResponse({ ok: true, task }))
       .catch((err) => sendResponse({ ok: false, error: String(err?.message || err) }))
